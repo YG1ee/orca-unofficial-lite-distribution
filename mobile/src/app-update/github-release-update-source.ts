@@ -3,7 +3,7 @@ import { compareAppVersions } from '../../../src/shared/app-lifecycle/identity/a
 import type { AppUpdateCheckResult, AppUpdateSource } from './app-update-source'
 import { isNewerReleaseVersion } from './app-update-source'
 
-const REPO_API = 'https://api.github.com/repos/stablyai/orca'
+const REPO_API = 'https://api.github.com/repos/YG1ee/orca-unofficial-lite-distribution'
 // Use tag refs: newest-first release/Atom windows can fill with desktop releases and hide mobile updates; Android releases all carry prerelease flag.
 /** dev.orca.app releases: Google's Play-signed universal APK. */
 export const ANDROID_RELEASE_TAG_PREFIX = 'android-v'
@@ -11,6 +11,33 @@ export const ANDROID_RELEASE_TAG_PREFIX = 'android-v'
 export const RETIRED_ANDROID_RELEASE_TAG_PREFIX = 'mobile-android-v'
 // Probe bounded older candidates: workflow tags before APK build, so failed build can leave unpublished tag.
 const MAX_RELEASE_PROBES = 3
+
+function revisionParts(version: string): { base: string; revision: string } | null {
+  const match = version.match(/^(\d+\.\d+\.\d+)(?:-(\d+))?$/)
+  return match ? { base: match[1], revision: (match[2] ?? '0').replace(/^0+/, '') || '0' } : null
+}
+
+function compareGithubVersions(left: string, right: string): number {
+  const a = revisionParts(left)
+  const b = revisionParts(right)
+  if (!a || !b) {
+    return compareAppVersions(left, right)
+  }
+  return (
+    compareAppVersions(a.base, b.base) ||
+    a.revision.length - b.revision.length ||
+    (a.revision === b.revision ? 0 : a.revision < b.revision ? -1 : 1)
+  )
+}
+
+function isNewerGithubVersion(candidate: string, installed: string): boolean {
+  if (!revisionParts(candidate)) {
+    return isNewerReleaseVersion(candidate, installed)
+  }
+  return revisionParts(installed)
+    ? compareGithubVersions(candidate, installed) > 0
+    : isNewerReleaseVersion(candidate, installed)
+}
 
 type Fetch = typeof fetch
 
@@ -59,7 +86,7 @@ export async function findNewestInstallableRelease(
   }
   const candidates = parseTagVersions(await refsReply.json(), tagPrefix)
     .filter(isCandidate)
-    .sort((left, right) => compareAppVersions(right, left))
+    .sort((left, right) => compareGithubVersions(right, left))
     .slice(0, MAX_RELEASE_PROBES)
   for (const version of candidates) {
     const releaseReply = await fetchImpl(
@@ -85,9 +112,10 @@ export function createGithubReleaseUpdateSource(
   tagPrefix: string
 ): AppUpdateSource {
   return {
+    isNewer: isNewerGithubVersion,
     async check(installedVersion, signal): Promise<AppUpdateCheckResult> {
       const release = await findNewestInstallableRelease(fetchImpl, tagPrefix, signal, (version) =>
-        isNewerReleaseVersion(version, installedVersion)
+        isNewerGithubVersion(version, installedVersion)
       )
       return release
         ? { kind: 'available', version: release.version, url: release.pageUrl }
