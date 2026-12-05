@@ -1,3 +1,14 @@
+## 비공식 Android 배포판
+
+이 브랜치는 [Orca](https://github.com/stablyai/orca)의 비공식 Android 앱을 제공합니다.
+APK는 [이 포크의 릴리스](https://github.com/YG1ee/orca-unofficial-lite-distribution/releases)에서 다운로드할 수 있습니다.
+GitHub에서 설치한 Android 앱은 이 포크의 릴리스에서 업데이트를 확인합니다. Google Play 설치본의
+업데이트는 Google Play에서 제공하며, 데스크톱과 iOS 릴리스는 원본 Orca에서 제공합니다.
+기존 앱을 덮어 설치하려면 패키지 이름과 서명 인증서가 일치해야 합니다.
+자세한 내용은 [모바일 README](../../mobile/README.md)를 참고하세요.
+
+---
+
 <h1 align="center">
   <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
 </h1>

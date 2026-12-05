@@ -2,6 +2,14 @@
 
 React Native companion app for Orca. Monitor worktrees, view terminal output, and send commands from your phone.
 
+## Unofficial Android distribution
+
+This downstream branch provides an unofficial Android build of [Orca](https://github.com/stablyai/orca).
+Download its APK from [this fork's releases](https://github.com/YG1ee/orca-unofficial-lite-distribution/releases).
+GitHub-installed Android builds check this fork for newer `android-v` releases with an APK.
+Google Play installations continue to use Google Play for updates; iOS and desktop releases remain upstream.
+An APK can update an existing installation only when its package name and signing certificate match.
+
 Local development uses two processes:
 
 - Orca desktop/Electron from the repo root. This hosts the mobile WebSocket RPC server on port `6768`.

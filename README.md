@@ -1,3 +1,14 @@
+## Unofficial Android distribution
+
+This downstream branch provides an unofficial Android build of [Orca](https://github.com/stablyai/orca).
+Download APKs from [this fork's releases](https://github.com/YG1ee/orca-unofficial-lite-distribution/releases).
+GitHub-installed Android builds check this fork for updates. Google Play installations continue to
+use Google Play; desktop and iOS releases remain upstream. An APK can update an existing installation
+only when its package name and signing certificate match. See [mobile/README.md](mobile/README.md)
+for details.
+
+---
+
 <h1 align="center">
   <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
 </h1>

@@ -1,11 +1,11 @@
 import { Linking } from 'react-native'
 import {
   ANDROID_RELEASE_TAG_PREFIX,
+  ANDROID_RELEASES_URL,
   findNewestInstallableRelease
 } from '../app-update/github-release-update-source'
 
 export const NEW_APP_PLAY_URL = 'https://play.google.com/store/apps/details?id=dev.orca.app'
-const RELEASES_PAGE_URL = 'https://github.com/YG1ee/orca-unofficial-lite-distribution/releases'
 const LOOKUP_TIMEOUT_MS = 10_000
 
 async function newAppDownloadUrl(): Promise<string> {
@@ -17,9 +17,9 @@ async function newAppDownloadUrl(): Promise<string> {
       ANDROID_RELEASE_TAG_PREFIX,
       controller.signal
     )
-    return release?.apkUrl ?? RELEASES_PAGE_URL
+    return release?.apkUrl ?? ANDROID_RELEASES_URL
   } catch {
-    return RELEASES_PAGE_URL
+    return ANDROID_RELEASES_URL
   } finally {
     clearTimeout(timer)
   }

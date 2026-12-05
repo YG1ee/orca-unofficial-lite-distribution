@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, Platform } from 'react-native'
 import { Globe } from 'lucide-react-native'
 import Svg, { Path } from 'react-native-svg'
 import { OrcaLogo } from '../components/icons/OrcaLogo'
@@ -9,6 +9,7 @@ import { spacing, type, typography } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { SettingsScreen, SettingsSection } from './settings-screen-frame'
+import { ANDROID_RELEASE_REPO } from '../app-update/github-release-update-source'
 
 function GithubIcon({ size = 16, color }: { size?: number; color?: string }) {
   const colors = useMobileColors()
@@ -69,10 +70,14 @@ export default function AboutScreen({
         />
         <ListRow
           key="source"
-          title="stablyai/orca"
+          title={Platform.OS === 'android' ? ANDROID_RELEASE_REPO : 'stablyai/orca'}
           leading={<GithubIcon size={18} />}
           accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Orca source code')}
-          onPress={() => openLink('https://github.com/stablyai/orca')}
+          onPress={() =>
+            openLink(
+              `https://github.com/${Platform.OS === 'android' ? ANDROID_RELEASE_REPO : 'stablyai/orca'}`
+            )
+          }
         />
         <ListRow
           key="social"
