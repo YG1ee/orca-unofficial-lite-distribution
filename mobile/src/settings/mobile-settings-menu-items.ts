@@ -5,6 +5,7 @@ import {
   LifeBuoy,
   MessageSquare,
   Mic,
+  MonitorSmartphone,
   Shield,
   SunMoon,
   Terminal,
@@ -15,7 +16,7 @@ import type { Translate } from '../i18n/mobile-i18n'
 import { Platform } from 'react-native'
 import { ANDROID_RELEASE_REPO } from '../app-update/github-release-update-source'
 
-/** Settings' rows in three groups: how the app looks and sounds, its surfaces, then help. */
+/** Settings' groups: paired hosts, how the app looks and sounds, its surfaces, then help. */
 export function mobileSettingsMenuGroups({
   push,
   openExternal,
@@ -28,8 +29,21 @@ export function mobileSettingsMenuGroups({
   appearanceValue?: string
   aboutValue?: string
   t: Translate
-}): [MobileSettingsMenuItem[], MobileSettingsMenuItem[], MobileSettingsMenuItem[]] {
+}): [
+  MobileSettingsMenuItem[],
+  MobileSettingsMenuItem[],
+  MobileSettingsMenuItem[],
+  MobileSettingsMenuItem[]
+] {
   return [
+    [
+      {
+        id: 'hosts',
+        label: t('diagnostics.useTroubleshootDiagnostics.hosts', 'Hosts'),
+        icon: MonitorSmartphone,
+        onPress: () => push('/host-settings')
+      }
+    ],
     [
       {
         id: 'appearance',
